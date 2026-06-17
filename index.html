@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case File: Political &amp; Social Protest — Revision Dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ece6d3;
+    --paper-dark:#ddd3b4;
+    --paper-darker:#cfc3a0;
+    --ink:#221d16;
+    --ink-soft:#4a4337;
+    --redact:#7c1f1f;     /* Handmaid's Tale accent — oxblood */
+    --redact-soft:#a9433a;
+    --gilt:#8a5d12;        /* Blake accent — aged gold */
+    --gilt-soft:#b3863c;
+    --slate:#2c3e4d;       /* 1984 accent — surveillance slate */
+    --slate-soft:#51697d;
+    --moss:#42532c;        /* approved / AO accent — moss green */
+    --moss-soft:#6b7f4d;
+    --line: rgba(34,29,22,0.16);
+    --shadow: 0 6px 18px rgba(34,29,22,0.18);
+    --radius: 2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(34,29,22,0.035) 0px, rgba(34,29,22,0.035) 1px, transparent 1px, transparent 28px);
+    color:var(--ink);
+    font-family:'Spectral', Georgia, serif;
+    font-size:16.5px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--redact); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  :focus-visible{outline:3px solid var(--slate); outline-offset:2px;}
+
+  .mono{font-family:'Special Elite', monospace;}
+
+  /* ---------- layout helpers ---------- */
+  .wrap{max-width:1100px; margin:0 auto; padding:0 22px;}
+  section{padding:54px 0 18px;}
+  h1,h2,h3,h4{font-family:'Spectral', Georgia, serif; font-weight:700; margin:0 0 14px; line-height:1.2;}
+  p{margin:0 0 14px;}
+  ul,ol{margin:0 0 16px; padding-left:22px;}
+  li{margin-bottom:6px;}
+  .muted{color:var(--ink-soft);}
+
+  /* ---------- stamp / eyebrow ---------- */
+  .stamp{
+    display:inline-block;
+    font-family:'Special Elite', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:0.72rem;
+    padding:5px 10px;
+    border:2px solid currentColor;
+    border-radius:2px;
+    transform:rotate(-1.4deg);
+    margin-bottom:10px;
+  }
+
+  .case-no{font-family:'Special Elite', monospace; font-size:0.78rem; opacity:0.75;}
+
+  /* ---------- header / hero ---------- */
+  header.hero{
+    background:var(--ink);
+    color:var(--paper);
+    padding:46px 0 38px;
+    border-bottom:8px solid var(--redact);
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  header.hero .eyebrow{
+    font-family:'Special Elite', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:0.78rem;
+    color:#d8c9a3;
+    margin-bottom:10px;
+  }
+  header.hero h1{
+    font-size:clamp(2.1rem, 5vw, 3.3rem);
+    color:var(--paper);
+    margin-bottom:8px;
+    max-width:780px;
+  }
+  header.hero .sub{
+    font-size:1.05rem;
+    color:#cfc3a0;
+    max-width:680px;
+    margin-bottom:18px;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:18px;
+  }
+  .hero-meta span{
+    font-family:'Special Elite', monospace;
+    font-size:0.74rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    border:1px solid rgba(236,230,211,0.35);
+    color:#e7dec0;
+    padding:5px 10px;
+    border-radius:2px;
+  }
+  .revision-stamp{
+    position:absolute;
+    top:24px; right:24px;
+    border:3px solid var(--redact-soft);
+    color:var(--redact-soft);
+    font-family:'Special Elite', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:0.78rem;
+    padding:8px 14px;
+    transform:rotate(7deg);
+    opacity:0.85;
+  }
+  @media (max-width:640px){ .revision-stamp{display:none;} }
+
+  /* ---------- sticky nav (folder tabs) ---------- */
+  nav.tabs{
+    position:sticky; top:0; z-index:40;
+    background:var(--paper-dark);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(34,29,22,0.12);
+  }
+  nav.tabs .tabrow{
+    display:flex; gap:2px;
+    overflow-x:auto;
+    -ms-overflow-style:none;
+    scrollbar-width:thin;
+    padding:0 10px;
+  }
+  nav.tabs a{
+    flex:0 0 auto;
+    font-family:'Special Elite', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    padding:13px 12px 10px;
+    border-top:3px solid transparent;
+    white-space:nowrap;
+  }
+  nav.tabs a:hover{text-decoration:none; color:var(--ink);}
+  nav.tabs a.active{
+    color:var(--ink);
+    border-top-color:var(--redact);
+    background:var(--paper);
+  }
+
+  /* ---------- section heading w/ exhibit tag ---------- */
+  .exhibit{
+    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .exhibit .tag{
+    font-family:'Special Elite', monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    padding:4px 9px;
+    border:2px solid currentColor;
+    transform:rotate(-1.2deg);
+  }
+  section h2{font-size:clamp(1.5rem,3vw,2.1rem);}
+  .accent-redact{color:var(--redact);}
+  .accent-gilt{color:var(--gilt);}
+  .accent-slate{color:var(--slate);}
+  .accent-moss{color:var(--moss);}
+
+  .intro-line{font-size:1.02rem; color:var(--ink-soft); max-width:760px; margin-bottom:26px;}
+
+  hr.divider{
+    border:none; border-top:1px dashed var(--line);
+    margin:46px 0 0;
+  }
+
+  /* ---------- AO grid ---------- */
+  .ao-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:10px;}
+  .ao-card{
+    background:var(--paper); border:1px solid var(--line);
+    border-left:5px solid var(--moss);
+    padding:16px 18px; border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .ao-card h3{font-size:1.02rem; margin-bottom:6px;}
+  .ao-card .ao-id{font-family:'Special Elite',monospace; font-size:0.72rem; color:var(--moss); letter-spacing:0.06em;}
+  .ao-card p{font-size:0.93rem; margin-bottom:8px;}
+  .ao-card .tip{font-size:0.86rem; color:var(--ink-soft); border-top:1px dashed var(--line); padding-top:8px;}
+
+  /* ---------- generic panel/card ---------- */
+  .panel{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    box-shadow:var(--shadow);
+    margin-bottom:18px;
+  }
+
+  /* ---------- elements / focus list chips ---------- */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 18px;}
+  .chip{
+    font-family:'Special Elite',monospace;
+    font-size:0.74rem;
+    padding:6px 11px;
+    border:1px solid var(--line);
+    background:var(--paper-dark);
+    border-radius:20px;
+  }
+  .chip.r{border-color:var(--redact-soft); color:var(--redact);}
+  .chip.g{border-color:var(--gilt-soft); color:var(--gilt);}
+  .chip.s{border-color:var(--slate-soft); color:var(--slate);}
+  .chip.m{border-color:var(--moss-soft); color:var(--moss);}
+
+  /* ---------- theme cards ---------- */
+  .theme-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-bottom:28px;}
+  .theme-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .theme-card .head{
+    padding:12px 16px;
+    font-family:'Special Elite', monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:#fff;
+  }
+  .theme-card.h .head{background:var(--redact);}
+  .theme-card.b .head{background:var(--gilt);}
+  .theme-card .body{padding:16px;}
+  .theme-card .body p{font-size:0.94rem; margin-bottom:0;}
+
+  /* ---------- quote explosion (evidence tag) ---------- */
+  .eq{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:16px;
+    box-shadow:var(--shadow);
+  }
+  .eq summary{
+    list-style:none;
+    cursor:pointer;
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .eq summary::-webkit-details-marker{display:none;}
+  .eq summary::before{
+    content:"+";
+    font-family:'Special Elite',monospace;
+    font-size:1rem;
+    width:22px; height:22px;
+    border:1px solid var(--ink);
+    border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    flex:0 0 auto;
+  }
+  .eq[open] summary::before{content:"–";}
+  .eq .quote-text{
+    font-style:italic;
+    font-size:1.04rem;
+    flex:1 1 280px;
+  }
+  .eq .redact-bar{
+    display:inline-block;
+    background:var(--ink);
+    width:1.4em; height:0.7em;
+    vertical-align:middle;
+    margin:0 4px;
+  }
+  .eq .theme-tag{
+    font-family:'Special Elite',monospace;
+    font-size:0.66rem;
+    text-transform:uppercase;
+    padding:3px 8px;
+    border-radius:20px;
+    flex:0 0 auto;
+  }
+  .eq.h .theme-tag{background:#f1d9d9; color:var(--redact);}
+  .eq.b .theme-tag{background:#ecdfc4; color:var(--gilt);}
+  .eq .explosion{
+    padding:0 18px 18px 18px;
+    border-top:1px dashed var(--line);
+  }
+  .eq .grid4{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px; margin-top:14px;
+  }
+  .eq .grid4 .blk b{
+    display:block;
+    font-family:'Special Elite',monospace;
+    font-size:0.66rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .eq .grid4 .blk{font-size:0.91rem;}
+  .ao-tags{margin-top:12px; display:flex; gap:6px; flex-wrap:wrap;}
+  .ao-tags span{
+    font-family:'Special Elite',monospace;
+    font-size:0.64rem;
+    background:var(--moss);
+    color:#fff;
+    padding:3px 7px;
+    border-radius:3px;
+  }
+
+  /* ---------- comparative table ---------- */
+  .tbl-wrap{overflow-x:auto; margin-bottom:24px;}
+  table.compare{
+    border-collapse:collapse;
+    width:100%;
+    min-width:760px;
+    background:var(--paper);
+    box-shadow:var(--shadow);
+  }
+  table.compare th, table.compare td{
+    border:1px solid var(--line);
+    padding:12px 14px;
+    text-align:left;
+    font-size:0.9rem;
+    vertical-align:top;
+  }
+  table.compare thead th{
+    font-family:'Special Elite',monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    background:var(--ink);
+    color:var(--paper);
+    position:sticky; top:0;
+  }
+  table.compare tbody th{
+    background:var(--paper-dark);
+    font-family:'Spectral',serif;
+    font-weight:700;
+    white-space:nowrap;
+  }
+
+  /* ---------- critics ---------- */
+  .critic{
+    border-left:4px solid var(--slate);
+    padding:4px 0 4px 16px;
+    margin-bottom:16px;
+  }
+  .critic .name{font-family:'Special Elite',monospace; font-size:0.82rem; color:var(--slate); text-transform:uppercase; letter-spacing:0.04em;}
+  .critic p{margin:4px 0 0; font-size:0.95rem;}
+
+  /* ---------- vocab chips ---------- */
+  .vocab-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-bottom:8px;}
+  .vocab-col h4{font-family:'Special Elite',monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:10px;}
+  .word-cloud{display:flex; flex-wrap:wrap; gap:7px;}
+  .word-cloud span{
+    background:var(--paper-dark);
+    border:1px solid var(--line);
+    padding:5px 10px;
+    border-radius:3px;
+    font-size:0.85rem;
+  }
+  .stems li{font-size:0.92rem;}
+  .stems i{color:var(--ink-soft);}
+
+  /* ---------- checklist ---------- */
+  .checklist{list-style:none; padding:0; margin:0;}
+  .checklist li{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--line);
+    font-size:0.95rem;
+  }
+  .checklist input[type=checkbox]{
+    width:18px; height:18px; margin-top:2px; accent-color:var(--moss); flex:0 0 auto;
+  }
+
+  /* ---------- numbered steps (unseen) ---------- */
+  .steps{counter-reset:step; list-style:none; padding:0; margin:0;}
+  .steps li{
+    counter-increment:step;
+    position:relative;
+    padding:10px 0 10px 42px;
+    border-bottom:1px solid var(--line);
+    font-size:0.95rem;
+  }
+  .steps li::before{
+    content:counter(step);
+    position:absolute; left:0; top:8px;
+    width:26px; height:26px;
+    border:2px solid var(--slate);
+    color:var(--slate);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Special Elite',monospace; font-size:0.8rem;
+  }
+
+  footer{
+    background:var(--ink); color:#cfc3a0;
+    text-align:center; padding:30px 16px;
+    font-family:'Special Elite',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-top:40px;
+  }
+
+  .back-top{
+    display:inline-block; margin-top:10px;
+    font-family:'Special Elite',monospace; font-size:0.74rem;
+    color:#cfc3a0; border:1px solid rgba(207,195,160,0.4); padding:6px 12px; border-radius:3px;
+  }
+
+  @media print{
+    nav.tabs, .revision-stamp{display:none;}
+    body{background:#fff;}
+    .eq, .panel, .theme-card{box-shadow:none;}
+    details:not([open]) summary::before{content:"+";}
+    details > *:not(summary){display:block !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="revision-stamp">Revision Copy</div>
+  <div class="wrap">
+    <div class="eyebrow">AQA A-Level English Literature B · 7717/2B</div>
+    <h1>Case File: Political &amp; Social Protest</h1>
+    <p class="sub">A revision dossier on <em>The Handmaid's Tale</em> and <em>Songs of Innocence and of Experience</em>, with supporting evidence from <em>Nineteen Eighty-Four</em>.</p>
+    <div class="hero-meta">
+      <span>Exam texts: Atwood &amp; Blake</span>
+      <span>Coursework text: Orwell</span>
+      <span>All 5 AOs covered</span>
+      <span>Status: Active</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Section navigation">
+  <div class="tabrow" id="tabrow">
+    <a href="#ao">AOs</a>
+    <a href="#exammap">Exam Map</a>
+    <a href="#handmaid">Handmaid's Tale</a>
+    <a href="#blake">Songs of I&amp;E</a>
+    <a href="#compare">Compare</a>
+    <a href="#orwell">1984</a>
+    <a href="#critics">Critics</a>
+    <a href="#vocab">Methods &amp; Vocab</a>
+    <a href="#unseen">Unseen</a>
+    <a href="#checklist">Checklist</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ AOs ============ -->
+  <section id="ao">
+    <div class="exhibit"><span class="tag accent-moss">Exhibit 0</span></div>
+    <h2>The five assessment objectives, in practice</h2>
+    <p class="intro-line">Every question on this paper tests all five AOs at once — there's no "AO3 question". The trick is weaving them together rather than ticking them off separately.</p>
+    <div class="ao-grid">
+      <div class="ao-card">
+        <div class="ao-id">AO1</div>
+        <h3>Informed, personal response</h3>
+        <p>A clear, structured argument in accurate, sophisticated written English, using literary terms precisely.</p>
+        <p class="tip">Tip: have a confident thesis in your opening sentence — don't describe the question back to the examiner.</p>
+      </div>
+      <div class="ao-card">
+        <div class="ao-id">AO2</div>
+        <h3>How meaning is shaped</h3>
+        <p>Close analysis of method: structure, form, narrative voice, imagery, symbol — not just "what happens".</p>
+        <p class="tip">Tip: always ask why a method is used <em>there</em>, not just what it is.</p>
+      </div>
+      <div class="ao-card">
+        <div class="ao-id">AO3</div>
+        <h3>Context that illuminates</h3>
+        <p>Context woven into analysis, not bolted on — composition, reception, and genre context all count.</p>
+        <p class="tip">Tip: context should answer "why does this detail matter to a reader in 1789/1985/1949?"</p>
+      </div>
+      <div class="ao-card">
+        <div class="ao-id">AO4</div>
+        <h3>Connections across texts</h3>
+        <p>Genuine comparison — similarities <em>and</em> differences in theme, method and effect, not two mini-essays glued together.</p>
+        <p class="tip">Tip: use comparative connectives throughout — "similarly", "in contrast", "whereas".</p>
+      </div>
+      <div class="ao-card">
+        <div class="ao-id">AO5</div>
+        <h3>Different interpretations</h3>
+        <p>Awareness that meaning is debated — critics, alternative readings, and your own qualified judgement.</p>
+        <p class="tip">Tip: phrase it as debate — "this could be read as X; however, a more cynical reading suggests Y".</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ EXAM MAP ============ -->
+  <section id="exammap">
+    <div class="exhibit"><span class="tag accent-moss">Exhibit 1</span></div>
+    <h2>The exam paper, mapped</h2>
+    <p class="intro-line">Paper 2B: <em>Texts and genres — Elements of political and social protest writing</em>. Three hours, closed book (clean copies of your texts allowed). Confirm with your teacher exactly which of your two texts sits in Section B versus Section C for your centre — this varies.</p>
+
+    <div class="panel">
+      <p><strong>Section A — unseen extract (compulsory).</strong> A short prose or drama extract you won't have seen before, linked to the genre. You don't need to know the source — you need to recognise the genre's fingerprints and analyse method under time pressure. See the <a href="#unseen">unseen prep</a> section below.</p>
+      <p><strong>Section B — single-text question.</strong> A debate-style question on one set text, often introduced by a critical statement you're invited to agree, disagree, or qualify.</p>
+      <p><strong>Section C — comparative question.</strong> The classic template reads roughly: <span class="mono">"Political and social protest writing often focuses on [a theme]. Explore the significance of [that theme] in two protest texts you have studied."</span> You'll compare your two texts directly.</p>
+    </div>
+
+    <h3>The "elements of protest writing" AQA wants you to recognise</h3>
+    <div class="chips">
+      <span class="chip m">Abuse of power</span>
+      <span class="chip m">Individual vs. the state</span>
+      <span class="chip m">Oppression of the marginalised</span>
+      <span class="chip m">Methods of dissent &amp; rebellion</span>
+      <span class="chip m">Rhetoric, propaganda &amp; control of language</span>
+      <span class="chip m">Satire, irony &amp; didacticism</span>
+      <span class="chip m">Hope, despair &amp; the possibility of change</span>
+      <span class="chip m">Form/structure as protest itself</span>
+      <span class="chip m">Complicity &amp; collaboration</span>
+    </div>
+
+    <h3>Possible focus statements to rehearse a thesis for</h3>
+    <p>Practise writing a one-sentence answer to each of these before the exam — you don't need to know the real question, just to be unable to be surprised by one.</p>
+    <div class="chips">
+      <span class="chip r">Rebellion against authority</span>
+      <span class="chip r">The suffering of children / the powerless</span>
+      <span class="chip r">Control of the body</span>
+      <span class="chip r">Hypocrisy of religious or political institutions</span>
+      <span class="chip r">The power of language and silence</span>
+      <span class="chip r">Complicity and survival</span>
+      <span class="chip r">Memory, history and the past</span>
+      <span class="chip r">Nature versus industry or the machine state</span>
+      <span class="chip r">Surveillance and the loss of privacy</span>
+      <span class="chip r">Gender and patriarchal control</span>
+      <span class="chip r">Hope versus despair in endings</span>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ HANDMAID'S TALE ============ -->
+  <section id="handmaid">
+    <div class="exhibit"><span class="tag accent-redact">Exhibit 2</span></div>
+    <h2 class="accent-redact">The Handmaid's Tale — Margaret Atwood</h2>
+    <p class="intro-line">Written 1984–85, published 1985. A "speculative" rather than "science" fiction — Atwood's own rule was that nothing in Gilead should be invented; everything had a precedent somewhere in history or the present.</p>
+
+    <h3 id="handmaid-context">Context</h3>
+    <div class="panel">
+      <ul>
+        <li><strong>The New Right and the backlash:</strong> written against the rise of the religious right and the Moral Majority under Reagan, and a perceived backlash against the gains of second-wave feminism — debates over abortion and reproductive rights were live and bitter.</li>
+        <li><strong>Cold War surveillance states:</strong> Atwood drafted much of the novel in West Berlin, within sight of the Wall, surrounded by the apparatus of Eastern Bloc surveillance — informing Gilead's culture of denunciation and the Eyes.</li>
+        <li><strong>Romania under Ceaușescu:</strong> a real pronatalist regime that banned contraception and abortion and monitored women's fertility — a direct real-world parallel Atwood has cited.</li>
+        <li><strong>The Iranian Revolution (1979):</strong> a theocratic government imposing dress codes and segregating women in public life — informs Gilead's veiling and modesty codes.</li>
+        <li><strong>Puritan New England:</strong> Atwood descends from a woman tried at Salem; Gilead is built on the campus of Harvard, in Cambridge, Massachusetts — the birthplace of American Puritan theocracy, biblical literalism and public punishment as spectacle.</li>
+        <li><strong>Genre:</strong> a feminist dystopia in conversation with Orwell's <em>1984</em> and Huxley's <em>Brave New World</em>, but relocating the totalitarian nightmare to the female body.</li>
+        <li><strong>Structure:</strong> framed as a transcript of found cassette tapes, capped by the "Historical Notes" — a 22nd-century academic conference that subjects Offred's testimony to (sexist, trivialising) scholarly scrutiny, destabilising whose history gets believed and how.</li>
+      </ul>
+    </div>
+
+    <h3 id="handmaid-themes">Themes &amp; motifs</h3>
+    <div class="theme-grid">
+      <div class="theme-card h"><div class="head">Power &amp; the totalitarian state</div><div class="body"><p>Gilead's theocratic hierarchy (Commanders, Wives, Handmaids, Marthas, Aunts, Eyes) maintains control through fear, ritual, scarcity of information and constant surveillance rather than just brute force.</p></div></div>
+      <div class="theme-card h"><div class="head">The body as battleground</div><div class="body"><p>Reproduction is nationalised; the Ceremony ritualises rape as "duty"; colour-coded uniforms erase individuality and announce fertility status to the whole society.</p></div></div>
+      <div class="theme-card h"><div class="head">Language, naming &amp; silence</div><div class="body"><p>Offred's patronymic name erases her identity; women are banned from reading and writing; storytelling itself becomes an act of resistance and self-preservation.</p></div></div>
+      <div class="theme-card h"><div class="head">Complicity &amp; survival</div><div class="body"><p>The Aunts, Serena Joy and even Offred all participate in the system to some degree — the novel resists simple heroism in favour of moral compromise.</p></div></div>
+      <div class="theme-card h"><div class="head">Memory &amp; storytelling</div><div class="body"><p>Flashbacks to "the time before" preserve Offred's selfhood and assert authorial control over a story that is otherwise stolen from her.</p></div></div>
+      <div class="theme-card h"><div class="head">Religious hypocrisy</div><div class="body"><p>Biblical literalism — twisted Beatitudes, the Genesis story of Bilhah — is weaponised to dress institutionalised rape in the language of duty and grace.</p></div></div>
+      <div class="theme-card h"><div class="head">Colour &amp; symbol</div><div class="body"><p>Red (fertility, danger, blood), white (sterile purity), green (domestic labour); the Wall (spectacle/punishment); mirrors (a fractured self); gardens (Serena's longing).</p></div></div>
+      <div class="theme-card h"><div class="head">Resistance &amp; hope</div><div class="body"><p>The Mayday network and Ofglen's quiet defiance sit against the novel's famously unresolved final image — protest without guaranteed reward.</p></div></div>
+    </div>
+
+    <h3 id="handmaid-quotes">Quote explosions — tap to open</h3>
+
+    <details class="eq h">
+      <summary><span class="quote-text">"Context is all."</span><span class="theme-tag">Language &amp; relativism</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>A blunt, aphoristic three-word sentence — almost a slogan, undercutting its own claim to certainty by being so short.</div>
+          <div class="blk"><b>Effect</b>Plants the novel's central epistemological problem: meaning, morality and even identity shift depending on who controls the surrounding narrative — exactly what Gilead, and later the "Historical Notes" editors, do to Offred.</div>
+          <div class="blk"><b>Link</b>Connects to the frame narrative: Professor Pieixoto's academic conference recontextualises Offred's testimony for his own purposes, proving her own warning true.</div>
+          <div class="blk"><b>Use it for</b>Narrative reliability, structure, the politics of who gets to interpret a text.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 structure</span><span>AO5 reliability debate</span></div>
+      </div>
+    </details>
+
+    <details class="eq h">
+      <summary><span class="quote-text">"Nolite te bastardes carborundorum"</span><span class="theme-tag">Resistance &amp; humour</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>Mock-Latin graffiti, scratched secretly by a previous Handmaid and discovered by Offred — a coded, illicit text within a banned-literacy regime.</div>
+          <div class="blk"><b>Effect</b>It's a joke ("don't let the bastards grind you down") that's also a genuine act of solidarity passed between women who will never meet — defiance through shared, dark humour.</div>
+          <div class="blk"><b>Link</b>Pairs with the destroyed Latin's discovery later as a "joke" rather than a real language — irony deepens rather than weakens its power as resistance.</div>
+          <div class="blk"><b>Use it for</b>Methods of dissent, female solidarity, language as forbidden technology.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 language</span><span>AO3 banned literacy context</span></div>
+      </div>
+    </details>
+
+    <details class="eq h">
+      <summary><span class="quote-text">"Better never means better for everyone... it always means worse for some."</span><span class="theme-tag">Propaganda</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>Aunt Lydia's chiastic, almost proverb-like construction, delivered with total institutional confidence.</div>
+          <div class="blk"><b>Effect</b>Chilling dramatic irony — the line sounds like wisdom but is utilitarian self-justification for a regime built on sacrificing women like Offred.</div>
+          <div class="blk"><b>Link</b>Compare with Newspeak's slogans in <em>1984</em> — both regimes train compliant citizens to phrase oppression as common sense.</div>
+          <div class="blk"><b>Use it for</b>Rhetoric and propaganda, the Aunts as ideological enforcers, AO4 links to Orwell.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 rhetoric</span><span>AO4 comparative</span></div>
+      </div>
+    </details>
+
+    <details class="eq h">
+      <summary><span class="quote-text">"I am a national resource."</span><span class="theme-tag">The body &amp; commodification</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>A flat, bureaucratic noun phrase applied to Offred's own body — dehumanising metaphor stated in the first person, so she is forced to articulate her own objectification.</div>
+          <div class="blk"><b>Effect</b>The clinical, economic register ("resource") exposes how Gilead recasts exploitation as patriotic duty rather than abuse.</div>
+          <div class="blk"><b>Link</b>Sits against Serena Joy's garden — fertility imagery applied to land and plants she controls but a body she cannot use.</div>
+          <div class="blk"><b>Use it for</b>Reproductive politics, dehumanisation, irony of self-narration.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 metaphor</span><span>AO3 reproductive politics</span></div>
+      </div>
+    </details>
+
+    <details class="eq h">
+      <summary><span class="quote-text">"Of Fred" — the patronymic itself</span><span class="theme-tag">Naming &amp; identity</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>A possessive compound that reduces a person to a relationship of ownership; Offred's real name is withheld from the reader entirely.</div>
+          <div class="blk"><b>Effect</b>Loss of name dramatises loss of legal and social personhood, yet the narrative's refusal to reveal her birth name is its own quiet act of resistance — some part of her stays unowned.</div>
+          <div class="blk"><b>Link</b>Compare with Winston's number-and-surname identity in <em>1984</em>, or Blake's anonymous, unnamed chimney sweeps — naming (or its absence) as a marker of power.</div>
+          <div class="blk"><b>Use it for</b>Identity, possession, structural withholding as narrative protest.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 structure</span><span>AO4 comparative naming</span></div>
+      </div>
+    </details>
+
+    <details class="eq h">
+      <summary><span class="quote-text">"We were a society dying... of too much choice."</span><span class="theme-tag">Propaganda &amp; doublethink</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>Reported as Gilead's own justifying logic — Atwood lets the regime narrate its own founding myth in the past tense, as settled history.</div>
+          <div class="blk"><b>Effect</b>Bitter dramatic irony: the reader knows the "freedom" lost was real autonomy, while Gilead frames its removal as liberation from anxiety and disorder.</div>
+          <div class="blk"><b>Link</b>Compare with "freedom is slavery" logic in <em>1984</em>, or the false comfort offered to the chimney sweep in Blake's Innocence poem.</div>
+          <div class="blk"><b>Use it for</b>Totalitarian rhetoric, irony, AO5 debates about whether any character genuinely believes the regime's logic.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 irony</span><span>AO5 belief vs. coercion</span></div>
+      </div>
+    </details>
+
+    <details class="eq h">
+      <summary><span class="quote-text">"...into the darkness within; or else the light." (final image)</span><span class="theme-tag">Hope vs. despair</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>An antithetical final clause that refuses to resolve — darkness and light held in deliberate, grammatical balance.</div>
+          <div class="blk"><b>Effect</b>Structural ambiguity: the novel denies the reader the closure of knowing whether Offred is rescued or destroyed, mirroring real protest movements' uncertain outcomes.</div>
+          <div class="blk"><b>Link</b>Contrast sharply with the bleak certainty of <em>1984</em>'s final line, or with the more hopeful framing devices of "Historical Notes" implying Gilead eventually fell.</div>
+          <div class="blk"><b>Use it for</b>Endings, hope vs. despair, structure as a comment on the efficacy of resistance.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 structure</span><span>AO5 optimism debate</span></div>
+      </div>
+    </details>
+
+    <details class="eq h">
+      <summary><span class="quote-text">"Pen Is Envy" (Aunt Lydia's joke about banned writing)</span><span class="theme-tag">Language as forbidden power</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>A pun on Freud's "penis envy", spoken to justify why women may not own pens — wordplay turned into policy.</div>
+          <div class="blk"><b>Effect</b>Even while suppressing women's access to language, Atwood smuggles a subversive joke into the text — language resists the very regime that tries to control it.</div>
+          <div class="blk"><b>Link</b>Compare with the graffiti quote above, and with Blake's printed, hand-illuminated <em>Songs</em> as a method of publishing outside establishment control.</div>
+          <div class="blk"><b>Use it for</b>Patriarchal control of literacy, irony, the subversive potential of wordplay.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 wordplay</span><span>AO3 literacy control</span></div>
+      </div>
+    </details>
+
+    <h3>Possible exam angles for this text</h3>
+    <p>Rebellion and resistance (Mayday, small daily acts); the corruption of religious power; the control of language and storytelling; the body and reproduction as political territory; complicity and survival ethics; hope versus despair in the ending; the frame narrative as a structural critique of whose history gets believed; gender and patriarchal control.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ BLAKE ============ -->
+  <section id="blake">
+    <div class="exhibit"><span class="tag accent-gilt">Exhibit 3</span></div>
+    <h2 class="accent-gilt">Songs of Innocence and of Experience — William Blake</h2>
+    <p class="intro-line"><em>Songs of Innocence</em> (1789) and <em>Songs of Experience</em> (1794), bound together as <em>Shewing the Two Contrary States of the Human Soul</em>. Self-engraved, self-printed and hand-coloured by Blake and his wife Catherine — no two surviving copies are identical.</p>
+
+    <h3 id="blake-context">Context</h3>
+    <div class="panel">
+      <ul>
+        <li><strong>Revolutionary bookends:</strong> Innocence appears the same year as the storming of the Bastille (1789); Experience follows in 1794, after the Terror and Britain's war with revolutionary France had curdled radical hope into fear and repression — sedition laws and the suspension of habeas corpus followed.</li>
+        <li><strong>"Contraries", not opposites:</strong> drawing on Blake's own philosophy ("without contraries is no progression"), innocence and experience are interdependent states, not simply child versus adult or good versus bad.</li>
+        <li><strong>Illuminated printing as protest:</strong> Blake worked entirely outside the commercial publishing establishment, hand-producing every plate himself — a craftsman's independence that mirrors his suspicion of institutional authority.</li>
+        <li><strong>Radical religious dissent:</strong> Blake moved in radical London circles (the publisher Joseph Johnson, contemporaries Thomas Paine and Mary Wollstonecraft) and drew on Dissenting/Antinomian traditions hostile to the established Church of England's authority.</li>
+        <li><strong>Industrial Britain:</strong> child chimney sweeps ("climbing boys"), urban poverty and early industrial capitalism in London directly inform "The Chimney Sweeper" poems and "London".</li>
+        <li><strong>Coded criticism:</strong> direct attacks on the monarchy risked prosecution for sedition, so Blake's critique of state and church power is often symbolic rather than explicit.</li>
+      </ul>
+    </div>
+
+    <h3 id="blake-themes">Themes &amp; motifs</h3>
+    <div class="theme-grid">
+      <div class="theme-card b"><div class="head">Contraries of the soul</div><div class="body"><p>Paired poems (two Introductions, two Chimney Sweepers, two Holy Thursdays) invite the reader to re-read each against the other ironically.</p></div></div>
+      <div class="theme-card b"><div class="head">Religious hypocrisy</div><div class="body"><p>Institutional religion fails to protect the vulnerable and is shown colluding with secular power to justify suffering as virtue.</p></div></div>
+      <div class="theme-card b"><div class="head">Child exploitation</div><div class="body"><p>Chimney sweeps sold into labour are given false comfort in Innocence and bitter, direct accusation in Experience.</p></div></div>
+      <div class="theme-card b"><div class="head">Authority &amp; control</div><div class="body"><p>Kings, priests and parents appear as linked figures of authority; oppression is shown as both institutional and self-internalised.</p></div></div>
+      <div class="theme-card b"><div class="head">Nature vs. industry</div><div class="body"><p>Pastoral imagery of lambs and green fields in Innocence contrasts with soot, chains and night in Experience's urban vision.</p></div></div>
+      <div class="theme-card b"><div class="head">The visionary voice</div><div class="body"><p>The gentle Piper of Innocence gives way to the prophetic Bard of Experience, who "sees" past, present and future — poetry as witness and warning.</p></div></div>
+      <div class="theme-card b"><div class="head">Repressed desire</div><div class="body"><p>Institutional religion is shown physically and symbolically restraining natural joy and sexual desire.</p></div></div>
+      <div class="theme-card b"><div class="head">Symbol &amp; colour</div><div class="body"><p>The lamb (vulnerability, Christ) and the tyger (terror, creative-destructive power) form a cross-poem contrary pair; black soot and chains recur as motifs of bondage.</p></div></div>
+    </div>
+
+    <h3 id="blake-quotes">Quote explosions — tap to open</h3>
+
+    <details class="eq b">
+      <summary><span class="quote-text">"Tyger Tyger, burning bright / In the forests of the night"</span><span class="theme-tag">Power &amp; terror</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>Trochaic rhythm and insistent anaphora mimic a hammering, almost ritualistic incantation, reinforced later by the forge imagery ("What the hammer? what the chain?").</div>
+          <div class="blk"><b>Effect</b>Fire and light are deliberately ambivalent — sublime creation and violent terror in the same image — forcing the question of whether the same God who made the gentle Lamb could also make this.</div>
+          <div class="blk"><b>Link</b>Read alongside the revolutionary violence of the early 1790s: divine creative power and political/revolutionary destruction become hard to separate.</div>
+          <div class="blk"><b>Use it for</b>Power, ambivalence, the limits of divine/political authority, AO4 links to violent state power in your other text.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 sound/rhythm</span><span>AO3 revolutionary context</span></div>
+      </div>
+    </details>
+
+    <details class="eq b">
+      <summary><span class="quote-text">"mark in every face I meet / Marks of weakness, marks of woe"</span><span class="theme-tag">Surveillance &amp; suffering</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>Anaphora ("marks... marks") and the pun on "mark" as both seeing and branding turn the speaker into an unwilling watcher of citywide suffering.</div>
+          <div class="blk"><b>Effect</b>Suffering is rendered omnipresent and almost literally inscribed on bodies; the speaker's own act of looking implicates him in a kind of surveillance.</div>
+          <div class="blk"><b>Link</b>The poem's earlier "charter'd" Thames — even a river is owned and regulated — satirises the commodification of freedom under early capitalism.</div>
+          <div class="blk"><b>Use it for</b>Surveillance, the commodification of nature/freedom, urban poverty.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 wordplay</span><span>AO3 urban poverty</span></div>
+      </div>
+    </details>
+
+    <details class="eq b">
+      <summary><span class="quote-text">"mind-forg'd manacles"</span><span class="theme-tag">Internalised oppression</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>A compressed, almost neologistic compound metaphor — chains "forged" not from iron but from thought itself.</div>
+          <div class="blk"><b>Effect</b>Suggests oppression is sustained as much by ideology and self-policing as by literal force — perhaps Blake's single most quotable idea.</div>
+          <div class="blk"><b>Link</b>An extraordinarily strong AO4 bridge: anticipates "thoughtcrime" in <em>1984</em> and the internalised compliance of Atwood's Aunts and Wives.</div>
+          <div class="blk"><b>Use it for</b>Power, ideology, psychological control, the strongest single comparative quote in this whole dossier.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 metaphor</span><span>AO4 strongest cross-text link</span></div>
+      </div>
+    </details>
+
+    <details class="eq b">
+      <summary><span class="quote-text">"if all do their duty they need not fear harm"</span><span class="theme-tag">False comfort</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>A singsong, end-stopped couplet in the child speaker's own naive voice, formally indistinguishable from a nursery rhyme.</div>
+          <div class="blk"><b>Effect</b>Devastating dramatic irony: the childlike form and consoling moral mask a system that has already destroyed the speaker's childhood — the reader sees what the child cannot.</div>
+          <div class="blk"><b>Link</b>Pair directly with the Experience version's bitter "clothes of death" image, and with Gilead's similarly self-soothing propaganda logic.</div>
+          <div class="blk"><b>Use it for</b>Child exploitation, dramatic irony, paired-poem structure as method.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 form/irony</span><span>AO4 propaganda parallel</span></div>
+      </div>
+    </details>
+
+    <details class="eq b">
+      <summary><span class="quote-text">"make up a heaven of our misery"</span><span class="theme-tag">Religious-political collusion</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>Direct accusation aimed at parents, priest and king in a single breath, collapsing family, church and state into one accountable structure.</div>
+          <div class="blk"><b>Effect</b>The bitter irony of "heaven" being built from the child's "misery" exposes how institutional virtue is literally funded by the suffering of the powerless.</div>
+          <div class="blk"><b>Link</b>Compare with Gilead's biblical justification for institutionalised rape — both texts show scripture weaponised to launder cruelty as virtue.</div>
+          <div class="blk"><b>Use it for</b>Religious hypocrisy, complicity of multiple institutions, AO4 comparison with Gilead's theocracy.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 irony</span><span>AO4 theocracy parallel</span></div>
+      </div>
+    </details>
+
+    <details class="eq b">
+      <summary><span class="quote-text">"Is this a holy thing to see...?" (Holy Thursday, Experience)</span><span class="theme-tag">Rhetorical accusation</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>An opening rhetorical question, direct and confrontational, replacing the Innocence version's celebratory, untroubled tone.</div>
+          <div class="blk"><b>Effect</b>Forces the reader into the position of judge rather than spectator — the paired poem structure makes the contrast in tone itself an argument.</div>
+          <div class="blk"><b>Link</b>One of the clearest demonstrations that structure (the pairing) is doing as much protest work as any single line.</div>
+          <div class="blk"><b>Use it for</b>Structure as method, rhetorical questions, the ironic re-reading the pairing forces.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 structure</span><span>AO1 confident thesis material</span></div>
+      </div>
+    </details>
+
+    <details class="eq b">
+      <summary><span class="quote-text">"binding with briars my joys &amp; desires" (The Garden of Love)</span><span class="theme-tag">Repression</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>Personified nature (briars) substitutes for the priests' direct action, blurring the line between natural and institutional restraint.</div>
+          <div class="blk"><b>Effect</b>A garden — traditionally a symbol of innocence and Eden — is overrun by graves and thorns, dramatising how organised religion corrupts what should be natural joy.</div>
+          <div class="blk"><b>Link</b>Compare with Serena Joy's barren, controlled garden in <em>The Handmaid's Tale</em> — fertility and joy both contained by institutional power.</div>
+          <div class="blk"><b>Use it for</b>Repressed desire, corrupted nature symbolism, AO4 garden imagery across texts.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 symbolism</span><span>AO4 garden motif</span></div>
+      </div>
+    </details>
+
+    <details class="eq b">
+      <summary><span class="quote-text">"Hear the voice of the Bard!" (Introduction, Experience)</span><span class="theme-tag">The poet's role</span></summary>
+      <div class="explosion">
+        <div class="grid4">
+          <div class="blk"><b>Method</b>An imperative, direct-address opening — a deliberate shift from the gentle pastoral invitation of the Innocence Introduction's Piper.</div>
+          <div class="blk"><b>Effect</b>Signals a change in what poetry is for: no longer simple song, but prophetic witness who sees "Present, Past, &amp; Future" — protest as visionary duty.</div>
+          <div class="blk"><b>Link</b>Many critics read the two Introductions as a single evolving design — comparing them is one of the most examiner-pleasing moves available on this text.</div>
+          <div class="blk"><b>Use it for</b>The role of the poet, voice and form, structure across the whole collection.</div>
+        </div>
+        <div class="ao-tags"><span>AO2 voice/form</span><span>AO5 critical consensus</span></div>
+      </div>
+    </details>
+
+    <h3>Possible exam angles for this text</h3>
+    <p>Corrupted childhood and innocence; religious and institutional hypocrisy; authority figures (kings, priests, parents) and their abuse of power; nature versus industry and the city; the poet's prophetic or visionary role as a form of protest; the paired structure itself as a method of protest; hope (1789) curdling into disillusionment (1794).</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ COMPARE ============ -->
+  <section id="compare">
+    <div class="exhibit"><span class="tag accent-moss">Exhibit 4</span></div>
+    <h2>Comparative threads</h2>
+    <p class="intro-line">Use this as a quick-reference grid for Section C — the same theme, tracked across all three texts, so you always have an AO4 bridge ready.</p>
+    <div class="tbl-wrap">
+      <table class="compare">
+        <thead>
+          <tr><th>Theme</th><th>The Handmaid's Tale</th><th>Songs of Innocence &amp; Experience</th><th>1984 (background)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Power &amp; the state</th><td>Theocratic hierarchy enforced by ritual, fear and the Eyes</td><td>Kings, priests and parents as linked, internalised authority</td><td>Big Brother and the Party enforced by telescreens and the Thought Police</td></tr>
+          <tr><th>The vulnerable body</th><td>Handmaids' bodies nationalised for reproduction</td><td>Children sold into labour as chimney sweeps</td><td>Winston's body broken in Room 101</td></tr>
+          <tr><th>Language &amp; voice</th><td>Banned literacy; storytelling as resistance</td><td>The shift from Piper's song to Bard's prophecy</td><td>Newspeak narrows the very possibility of dissenting thought</td></tr>
+          <tr><th>Religion / ideology</th><td>Biblical literalism justifies institutionalised rape</td><td>Church colludes with king to justify suffering as virtue</td><td>The Party functions as a substitute, totalising faith</td></tr>
+          <tr><th>Nature vs. control</th><td>Serena's contained, joyless garden</td><td>Pastoral imagery overtaken by soot, chains and graves</td><td>Oceania's drab, surveilled cityscape with no green space</td></tr>
+          <tr><th>Structure as protest</th><td>Found-tape frame narrative destabilises official history</td><td>Paired poems force ironic re-reading of each other</td><td>Appendix on Newspeak implies the regime eventually fell</td></tr>
+          <tr><th>Ending: hope or despair?</th><td>Deliberately ambiguous — "darkness... or else the light"</td><td>Collection ends in Experience, on a note of disillusionment</td><td>Bleak and conclusive — "He loved Big Brother"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ ORWELL / 1984 ============ -->
+  <section id="orwell">
+    <div class="exhibit"><span class="tag accent-slate">Exhibit 5</span></div>
+    <h2 class="accent-slate">Nineteen Eighty-Four — additional context &amp; analysis</h2>
+    <p class="intro-line">Studied for your coursework, not one of the two exam set texts — but invaluable background, genre context, and comparative ammunition for AO3/AO4 thinking.</p>
+
+    <h3>Context</h3>
+    <div class="panel">
+      <ul>
+        <li><strong>Orwell's life:</strong> born Eric Arthur Blair (1903–1950); served in the Indian Imperial Police in Burma, informing his lifelong distrust of imperial and institutional power; fought with a socialist militia in the Spanish Civil War and witnessed Stalinist forces violently suppress allied left-wing factions — the formative experience behind his hatred of totalitarianism on the left as much as the right.</li>
+        <li><strong>Wartime propaganda work:</strong> Orwell worked for the BBC during the Second World War producing broadcasts, giving him first-hand experience of state information machinery — often cited as an influence on the Ministry of Truth.</li>
+        <li><strong>Composition:</strong> written in 1948 while seriously ill with tuberculosis on the Isle of Jura; published June 1949; Orwell died within a year.</li>
+        <li><strong>Cold War backdrop:</strong> early Cold War tensions, Stalinist purges and show trials, and the Soviet practice of erasing disgraced officials from photographs and records — the real-world root of Orwell's "unperson".</li>
+        <li><strong>Essay context:</strong> Orwell's own essay "Politics and the English Language" (1946) argues that vague or dishonest language corrupts political thought — directly anticipating Newspeak.</li>
+      </ul>
+    </div>
+
+    <h3>Key themes for comparison</h3>
+    <ul>
+      <li><strong>Surveillance:</strong> telescreens, the Thought Police and the Two Minutes Hate maintain compliance through constant visibility — compare with Gilead's Eyes.</li>
+      <li><strong>Control of truth and history:</strong> the Ministry of Truth rewrites the past; "Who controls the past controls the future" — compare with the "Historical Notes" reframing of Offred's testimony.</li>
+      <li><strong>Language as thought-control:</strong> Newspeak and doublethink, distilled in the slogan "War is Peace. Freedom is Slavery. Ignorance is Strength." — compare with Aunt Lydia's propaganda logic and Blake's "mind-forg'd manacles".</li>
+      <li><strong>Class structure:</strong> Inner Party, Outer Party and Proles — the illusion that the most powerless are also the freest.</li>
+      <li><strong>The body as the final instrument of control:</strong> Room 101 breaks Winston physically and psychologically, just as the Ceremony breaks Offred's autonomy over her own body.</li>
+      <li><strong>The ending:</strong> "He loved Big Brother" offers none of <em>The Handmaid's Tale</em>'s ambiguity — useful for an AO5 debate about how bleak a protest text is allowed to be.</li>
+    </ul>
+    <p class="muted">Use 1984 sparingly and precisely in the actual exam — it isn't one of your two set texts for this paper, so it works best as a brief, confident contextual or genre reference rather than sustained analysis.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ CRITICS ============ -->
+  <section id="critics">
+    <div class="exhibit"><span class="tag accent-slate">Exhibit 6</span></div>
+    <h2>Critics &amp; critical debates (AO5)</h2>
+
+    <h3 class="accent-redact">On The Handmaid's Tale</h3>
+    <div class="critic">
+      <div class="name">Coral Ann Howells</div>
+      <p>Reads Gilead as a "failed utopia for everyone", not only women — a useful counter to readings of the novel as narrowly feminist rather than a broader political satire. She also distinguishes Offred's cautious, survival-focused feminism from Moira's more separatist, militant approach, showing Atwood presenting a spectrum of feminist response rather than one fixed model.</p>
+    </div>
+    <div class="critic">
+      <div class="name">Arnold E. Davidson</div>
+      <p>Argues Offred is in some respects a passive figure who, even while suffering under Gilead's gender system, reproduces some of its own dualities — a useful counterweight to readings of Offred as a straightforwardly resistant heroine.</p>
+    </div>
+    <div class="critic">
+      <div class="name">Atwood, on genre</div>
+      <p>Has repeatedly insisted the novel is "speculative" rather than science fiction — her self-imposed rule was that nothing should appear that didn't already have a historical or contemporary precedent somewhere in the world.</p>
+    </div>
+
+    <h3 class="accent-gilt">On Songs of Innocence and of Experience</h3>
+    <div class="critic">
+      <div class="name">Northrop Frye</div>
+      <p>In <em>Fearful Symmetry</em> (1947), establishes the foundational idea that Innocence and Experience satirise each other in a "double-edged irony" — neither state is straightforwardly endorsed by Blake.</p>
+    </div>
+    <div class="critic">
+      <div class="name">Robert Gleckner</div>
+      <p>In <em>The Piper and the Bard</em> (1959), first argued the two "Introduction" poems should be read together, as two poles of a single evolving design rather than separate pieces.</p>
+    </div>
+    <div class="critic">
+      <div class="name">E. P. Thompson</div>
+      <p>In <em>Witness Against the Beast</em> (1993), situates Blake within a specific tradition of radical, Dissenting/Antinomian artisan London rather than abstract mysticism — reading his hostility to priests and kings as historically and politically rooted rather than purely visionary.</p>
+    </div>
+    <p class="muted">There's a live AO5 debate here worth naming explicitly: is Blake's primary mode mystical/visionary (Frye, Kathleen Raine) or politically radical and historically grounded (Thompson)? You don't have to resolve it — naming the disagreement is itself a strong AO5 move.</p>
+
+    <h3 class="accent-slate">On Nineteen Eighty-Four</h3>
+    <div class="critic">
+      <div class="name">Bernard Crick</div>
+      <p>Orwell's biographer cautions against reading the novel as simple anti-communist propaganda — Orwell, a committed democratic socialist, intended it as a warning against totalitarianism of any political stripe, including dangers latent within Western democracies.</p>
+    </div>
+    <div class="critic">
+      <div class="name">Dorian Lynskey</div>
+      <p>In <em>The Ministry of Truth</em>, traces how the novel's vocabulary — "Orwellian", "Big Brother", "doublethink" — has been absorbed into everyday political language and claimed by people across the political spectrum, including those whose politics Orwell opposed.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ VOCAB ============ -->
+  <section id="vocab">
+    <div class="exhibit"><span class="tag accent-moss">Exhibit 7</span></div>
+    <h2>Methods &amp; high-level vocabulary</h2>
+
+    <div class="vocab-grid">
+      <div class="vocab-col">
+        <h4>Narrative &amp; structural methods</h4>
+        <div class="word-cloud">
+          <span>unreliable narrator</span><span>frame narrative</span><span>retrospective narration</span>
+          <span>free indirect discourse</span><span>dramatic irony</span><span>found-document conceit</span>
+          <span>metafiction</span><span>palimpsest</span><span>panopticon</span><span>allegory</span>
+          <span>didacticism</span><span>bathos</span><span>foreshadowing</span><span>epigraph</span>
+        </div>
+      </div>
+      <div class="vocab-col">
+        <h4>Language &amp; rhetoric</h4>
+        <div class="word-cloud">
+          <span>anaphora</span><span>asyndeton</span><span>polysyndeton</span><span>antithesis</span>
+          <span>paradox</span><span>oxymoron</span><span>zeugma</span><span>synecdoche</span><span>metonymy</span>
+          <span>euphemism</span><span>doublespeak</span><span>rhetorical question</span><span>apostrophe</span>
+          <span>chiasmus</span><span>polysemy</span>
+        </div>
+      </div>
+      <div class="vocab-col">
+        <h4>Poetic form (Blake)</h4>
+        <div class="word-cloud">
+          <span>trochaic metre</span><span>iambic metre</span><span>ballad form</span><span>hymn metre</span>
+          <span>refrain</span><span>caesura</span><span>enjambment</span><span>end-stopped line</span>
+          <span>personification</span><span>pathetic fallacy</span><span>volta</span>
+        </div>
+      </div>
+      <div class="vocab-col">
+        <h4>Sophisticated analytical verbs/adjectives</h4>
+        <div class="word-cloud">
+          <span>subjugate</span><span>commodify</span><span>surveil</span><span>infantilise</span>
+          <span>ventriloquise</span><span>destabilise</span><span>interrogate</span><span>eschew</span>
+          <span>pervasive</span><span>visceral</span><span>vitriolic</span><span>polemical</span>
+          <span>hegemony</span><span>theocracy</span><span>patriarchal</span><span>complicity</span>
+          <span>dehumanise</span><span>subversive</span><span>transgressive</span><span>ambivalence</span>
+          <span>dialectic</span><span>dichotomy</span><span>reify</span><span>legitimise</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>Sentence stems for AO5 / sophisticated expression</h3>
+    <ol class="stems">
+      <li><i>"Atwood/Blake destabilises [X] by..."</i></li>
+      <li><i>"Ostensibly [X]; however, a closer reading reveals..."</i></li>
+      <li><i>"Critics disagree over whether [X]..."</i></li>
+      <li><i>"This juxtaposition of [X] and [Y] exposes..."</i></li>
+      <li><i>"Read through a [feminist / Marxist / historicist] lens, this episode..."</i></li>
+      <li><i>"The ambiguity here resists a single, fixed reading, suggesting..."</i></li>
+    </ol>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ UNSEEN ============ -->
+  <section id="unseen">
+    <div class="exhibit"><span class="tag accent-slate">Exhibit 8</span></div>
+    <h2>Preparing for the unseen extract (Section A)</h2>
+    <p class="intro-line">You won't recognise the source — and you're not meant to. The skill being tested is applying genre knowledge to new material under time pressure.</p>
+    <ol class="steps">
+      <li><strong>Read for overview first.</strong> Who has power, who doesn't, and what's the situation — before annotating anything.</li>
+      <li><strong>Spot the genre's fingerprints.</strong> Look for which "elements of protest writing" (see Exhibit 1) are visibly present.</li>
+      <li><strong>Annotate method systematically.</strong> Narrative viewpoint, structure (why the extract starts/ends where it does), language patterns, register, form.</li>
+      <li><strong>Build an argument, not a description.</strong> State the significance of what you've found — "this presents protest as..." — and follow it through.</li>
+      <li><strong>Embed short, precise quotations</strong> from the extract rather than paraphrasing what happens.</li>
+      <li><strong>Watch your timing.</strong> Two further full essays remain — don't over-invest in Section A at their expense.</li>
+    </ol>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ CHECKLIST ============ -->
+  <section id="checklist">
+    <div class="exhibit"><span class="tag accent-moss">Exhibit 9</span></div>
+    <h2>Final checklist</h2>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">Two quotes minimum, ready to use, for every major theme in both texts</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Can sketch a one-sentence thesis for each of the eleven focus statements in Exhibit 1</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Know at least one named critic per text, and can deploy them in a sentence</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">Know the order/logic of both texts' structures cold — paired poems, frame narrative</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">Practised at least one timed unseen-extract response</label></li>
+      <li><input type="checkbox" id="c6"><label for="c6">Confirmed with my teacher which text goes in Section B vs. Section C</label></li>
+      <li><input type="checkbox" id="c7"><label for="c7">Have the "mind-forg'd manacles" comparative quote ready — it links almost anywhere</label></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  File closed — good luck.
+  <br>
+  <a class="back-top" href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+try {
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a, a.back-top'));
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var href = a.getAttribute('href');
+      if(href && href.charAt(0) === '#'){
+        var target = document.getElementById(href.slice(1));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      }
+    });
+  });
+} catch(err) { /* nav click handling is non-critical */ }
+
+try {
+  if('IntersectionObserver' in window){
+    var tabLinks = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a'));
+    var map = {};
+    var sections = [];
+    tabLinks.forEach(function(a){
+      var href = a.getAttribute('href') || '';
+      var sec = href.charAt(0) === '#' ? document.getElementById(href.slice(1)) : null;
+      if(sec){
+        sections.push(sec);
+        map[sec.id] = a;
+      }
+    });
+
+    if(sections.length){
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          var link = map[entry.target.id];
+          if(!link) return;
+          if(entry.isIntersecting){
+            tabLinks.forEach(function(l){ l.classList.remove('active'); });
+            link.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+      sections.forEach(function(sec){ observer.observe(sec); });
+    }
+  }
+} catch(err) { /* active-tab highlighting is non-critical */ }
+</script>
+
+</body>
+</html>
